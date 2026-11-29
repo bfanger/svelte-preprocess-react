@@ -6,7 +6,7 @@ Convert a Svelte component into an React component.
 
 ```ts
 import { reactify } from "svelte-preprocess-react";
-import Button from "$lib/components/Button.svelte";
+import Button from "#lib/components/Button.svelte";
 
 const svelte = reactify({ Button });
 

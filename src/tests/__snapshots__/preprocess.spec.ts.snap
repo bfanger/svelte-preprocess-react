@@ -65,9 +65,9 @@ exports[`svelte-preprocess-react > should process <react.Component.Item> tags 1`
   <react.inject$$List$Item label="1" />
   <react.inject$$List$Item react$children="Item 2" />
   <react.inject$$List$Item>Item <span>3</span></react.inject$$List$Item>
-  <react.inject$$List$Item
-    ><react.inject$$List$Item$Icon icon="chevron-right" /></react.inject$$List$Item
-  >
+  <react.inject$$List$Item>
+    <react.inject$$List$Item$Icon icon="chevron-right" />
+  </react.inject$$List$Item>
 </react.List>
 "
 `;
@@ -108,8 +108,13 @@ exports[`svelte-preprocess-react > should process <react:component> tags 1`] = `
 
 exports[`svelte-preprocess-react > should process <react:component> tags 2`] = `
 "<script lang="ts">import { sveltify } from "svelte-preprocess-react";
-  //@ts-nocheck
-  import Clicker from "./Clicker";
+  import type { ComponentProps, FC } from "react";
+  import StrictClicker from "./Clicker";
+
+  // Props are optional: this fixture intentionally renders Clicker with missing props.
+  const Clicker = StrictClicker as FC<
+    Partial<ComponentProps<typeof StrictClicker>>
+  >;
 
   const react = sveltify({ Clicker });
 
@@ -208,10 +213,13 @@ exports[`svelte-preprocess-react > should process on:event forwarding 1`] = `
 
   const react = sveltify({ Clicker });
 
-  let { value = 0, onCount } = $props<{
+  let {
+    value = 0,
+    onCount,
+  }: {
     value: number;
     onCount: (count: number) => void;
-  }>();
+  } = $props();
 ;</script>
 
 <react.Clicker count={value} {onCount}></react.Clicker>

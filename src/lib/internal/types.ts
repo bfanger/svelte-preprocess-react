@@ -66,8 +66,7 @@ export type ChildrenPropsAsSnippet<T> = T extends { children: unknown }
 
 export type Sveltified<
   T extends
-    | keyof React.JSX.IntrinsicElements
-    | React.JSXElementConstructor<any>,
+    keyof React.JSX.IntrinsicElements | React.JSXElementConstructor<any>,
 > = Component<ChildrenPropsAsSnippet<React.ComponentProps<T>>>;
 
 export type IntrinsicElementComponents = {

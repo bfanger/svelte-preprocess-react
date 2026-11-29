@@ -1,20 +1,17 @@
 {
-  "extends": "./.svelte-kit/tsconfig.json",
+  "extends": "$app/tsconfig",
   "compilerOptions": {
-    "moduleResolution": "bundler",
     "module": "es2020",
     "lib": ["es2020", "DOM"],
     "target": "es2020",
-    "resolveJsonModule": true,
     "sourceMap": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
-    "allowJs": true,
-    "checkJs": true,
     "strict": true,
-    "noEmit": true,
-    "jsx": "preserve"
+    "jsx": "react-jsx",
+    "paths": {
+      "svelte-preprocess-react": ["./src/lib"],
+      "svelte-preprocess-react/*": ["./src/lib/*"]
+    }
   },
-  "exclude": ["build", "dist"]
+  "exclude": ["build", "dist"],
+  "include": ["src", "vite.config.ts", "playwright.config.ts"]
 }

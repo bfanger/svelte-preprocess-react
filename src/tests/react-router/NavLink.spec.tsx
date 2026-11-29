@@ -1,7 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, it, expect } from "vitest";
 import { render } from "@testing-library/react";
-import * as React from "react";
 import { NavLink } from "svelte-preprocess-react/react-router";
 import TestRouter from "./TestRouter";
 

@@ -1,4 +1,3 @@
-import * as React from "react";
 import { describe, expect, it } from "vitest";
 import reactify from "../lib/reactify";
 import renderToStringAsync from "../lib/internal/renderToStringAsync";
@@ -11,7 +10,7 @@ describe("reactify-tsx", () => {
     expect(
       await renderToStringAsync(<svelte.Dog name="Fido" />),
     ).toMatchInlineSnapshot(
-      `"<reactified style="display:contents"><!--[--><!--[!--><!----><svelte-dog class="svelte-1oslsbm">Fido</svelte-dog><!----><!--]--><!--]--></reactified>"`,
+      `"<reactified style="display:contents"><!--[--><!--[-1--><!--[--><svelte-dog class="svelte-1oslsbm">Fido</svelte-dog><!--]--><!--]--><!--]--></reactified>"`,
     );
   });
 });

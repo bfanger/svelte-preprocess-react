@@ -1,13 +1,13 @@
-import type { To } from "../types";
+import type { PageURL, To } from "../types";
 
 /**
  * Convert a react-router location to an URL.
  */
-export default function locationToUrl(to: To, base?: URL): URL {
+export default function locationToUrl(to: To, base?: PageURL): URL {
   const pathname = typeof to === "string" ? to : to.pathname;
   let url: URL;
   const baseUrl = new URL(
-    base ??
+    base?.href ??
       (typeof window === "undefined"
         ? "http://localhost"
         : window.location.href),

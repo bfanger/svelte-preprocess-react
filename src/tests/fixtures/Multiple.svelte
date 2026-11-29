@@ -1,6 +1,11 @@
 <script lang="ts">
-  //@ts-nocheck
-  import Clicker from "./Clicker";
+  import type { ComponentProps, FC } from "react";
+  import StrictClicker from "./Clicker";
+
+  // Props are optional: this fixture intentionally renders Clicker with missing props.
+  const Clicker = StrictClicker as FC<
+    Partial<ComponentProps<typeof StrictClicker>>
+  >;
 
   const react = sveltify({ Clicker });
 

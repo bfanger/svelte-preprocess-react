@@ -1,5 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
-import svelteConfig from "../../svelte.config.js";
+import { loadConfig } from "@sveltejs/load-config";
+
+const loaded = await loadConfig(process.cwd());
+const svelteConfig = loaded && "config" in loaded ? loaded.config : undefined;
 
 test.skip(
   process.platform !== "darwin",

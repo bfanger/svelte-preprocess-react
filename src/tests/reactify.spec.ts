@@ -22,7 +22,7 @@ describe("reactify-ts", () => {
       React.createElement(svelte.Dog, { name: "Fido" }),
     );
     expect(html).toMatchInlineSnapshot(
-      `"<reactified style="display:contents"><!--[--><!--[!--><!----><svelte-dog class="svelte-1oslsbm">Fido</svelte-dog><!----><!--]--><!--]--></reactified>"`,
+      `"<reactified style="display:contents"><!--[--><!--[-1--><!--[--><svelte-dog class="svelte-1oslsbm">Fido</svelte-dog><!--]--><!--]--><!--]--></reactified>"`,
     );
   });
 

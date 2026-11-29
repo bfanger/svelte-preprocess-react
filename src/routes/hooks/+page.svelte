@@ -22,8 +22,10 @@
   data-testid="add"
   onclick={() => {
     setCount(count + 1);
-  }}>+</button
+  }}
 >
+  +
+</button>
 <hr />
 
 <react.AuthProvider value={auth}>

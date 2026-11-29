@@ -4,6 +4,12 @@ export type Location = {
   hash: string;
 };
 
+export type PageURL = Readonly<
+  Omit<URL, "searchParams"> & {
+    searchParams: Omit<URLSearchParams, "append" | "delete" | "set" | "sort">;
+  }
+>;
+
 export type Params = Record<string, string>;
 
 export type RouteCondition = { isActive: boolean };

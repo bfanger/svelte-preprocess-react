@@ -1,8 +1,8 @@
 import * as React from "react";
-import type { Params } from "../types";
+import type { Params, PageURL } from "../types";
 
 export type RouterContextType = {
-  url: URL;
+  url: PageURL;
   params: Params;
   goto(url: string, opts?: { replaceState?: boolean }): void | Promise<void>;
 };
